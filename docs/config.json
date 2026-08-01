@@ -1,0 +1,21 @@
+{
+  "nivel": "B1",
+  "modelo": "gpt-4o-mini",
+  "temas": [
+    "ir de compras en una tienda de ropa",
+    "quedar con un amigo para tomar un café",
+    "una entrevista de trabajo",
+    "pedir indicaciones en la calle",
+    "hacer una reserva en un restaurante",
+    "hablar de los planes de vacaciones",
+    "una consulta en la farmacia",
+    "hablar del tiempo y de planes de fin de semana",
+    "hacer el check-in en un hotel",
+    "una charla en la peluquería",
+    "devolver un producto en una tienda",
+    "hablar de una película o serie que has visto",
+    "organizar una cena entre amigos",
+    "una pequeña charla en el ascensor con un vecino",
+    "pedir en un café o en un restaurante"
+  ]
+}

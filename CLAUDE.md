@@ -29,6 +29,21 @@ una web estática con GitHub Actions — se ejecuta en local.
 - **Secretos**: `OPENAI_API_KEY` vive en un archivo `.env` local,
   nunca en el código ni en Git (está en `.gitignore`).
 
+## Versión web (rama `web-version`)
+
+Además del script de terminal, existe una versión web en `docs/`
+(pensada para GitHub Pages, como `knowledge`). Ojo con una diferencia
+importante respecto a `knowledge`: ahí el contenido se genera una vez
+al día vía GitHub Actions y el HTML solo lee JSON ya generado, sin
+secretos en el navegador. Aquí no se puede hacer eso, porque cada
+mensaje de la conversación dispara una llamada a la API en el momento
+en que la alumna habla — no hay nada que "pre-generar". Por eso la
+página pide la `OPENAI_API_KEY` la primera vez y la guarda en
+`localStorage` del navegador (nunca en el código ni en Git, ya que
+GitHub Pages es público). Ver la sección "Versión web" del README para
+el resto de detalles (voz vía Web Speech API en vez de `say` de macOS,
+temas usados guardados en `localStorage` en vez de `used_topics.json`).
+
 ## Convenciones
 
 - Nada de sobre-ingeniería: es un proyecto de aprendizaje personal, no un

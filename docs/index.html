@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>french-assistant</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="page">
+    <header class="page-header">
+      <h1>french-assistant</h1>
+      <p class="subtitle">Tu profesor de francés con IA 🇫🇷</p>
+    </header>
+
+    <section id="api-key-section">
+      <fieldset>
+        <legend>Clave de OpenAI</legend>
+        <p class="muted">
+          Se guarda solo en este navegador (nunca se envía a ningún sitio
+          salvo a la API de OpenAI). Solo hace falta pegarla una vez.
+        </p>
+        <input type="password" id="api-key-input" placeholder="sk-..." />
+        <button id="save-key-btn">Guardar y empezar</button>
+      </fieldset>
+    </section>
+
+    <section id="chat-section" class="hidden">
+      <fieldset class="voice-picker">
+        <legend>Voz</legend>
+        <select id="voice-select"></select>
+        <button id="test-voice-btn" type="button" class="secondary">🔊 Probar voz</button>
+      </fieldset>
+
+      <p id="topic-banner" class="topic-banner"></p>
+      <div id="chat-log" class="chat-log"></div>
+
+      <div class="controls">
+        <button id="record-btn">🎙️ Hablar</button>
+        <button id="end-btn" class="secondary">Terminar conversación</button>
+        <button id="restart-btn" class="secondary hidden">Nueva conversación</button>
+        <button id="change-key-btn" class="secondary">Cambiar clave</button>
+      </div>
+
+      <p id="status" class="status"></p>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

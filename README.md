@@ -65,7 +65,44 @@ french-assistant/
 ├── .gitignore
 ├── config.json          # nivel, modelo y lista de temas
 ├── used_topics.json     # temas usados recientemente (para no repetir)
-└── scripts/
-    ├── chat.py           # el script principal
-    └── requirements.txt
+├── scripts/
+│   ├── chat.py           # el script principal
+│   └── requirements.txt
+└── docs/                 # versión web (ver más abajo)
 ```
+
+## Versión web (rama `web-version`)
+
+La misma idea, pero como página web en vez de script de terminal — para
+no depender de tener el ordenador con Python configurado. Vive en
+`docs/` para poder publicarse con GitHub Pages, igual que el proyecto
+`knowledge`.
+
+La diferencia clave es que aquí cada mensaje dispara una llamada a la
+API de OpenAI **en el momento** (no se puede generar de antemano como en
+`knowledge`), así que la propia página necesita tu clave de OpenAI para
+funcionar. Como GitHub Pages es público, la clave nunca se guarda en el
+código: la primera vez que abres la página te pide que la pegues, y
+queda guardada solo en el `localStorage` de tu navegador (nunca se sube
+a Git, nunca sale de tu navegador salvo hacia la API de OpenAI). Si
+cambias de navegador u ordenador, tendrás que volver a pegarla una vez.
+
+Diferencias con el script de terminal:
+
+- El profesor habla usando la síntesis de voz del navegador (elige
+  automáticamente una voz francesa disponible), en vez de la voz de
+  macOS configurada en `config.json`.
+- Los temas ya usados recientemente se recuerdan en el navegador
+  (`localStorage`), no en `used_topics.json`.
+
+Para probarla en local antes de publicarla, hace falta servir la
+carpeta con un servidor (abrir el `index.html` directamente con
+`file://` no funciona por las restricciones de seguridad del
+navegador), por ejemplo:
+
+```bash
+cd docs
+python3 -m http.server
+```
+
+y abrir `http://localhost:8000` en el navegador.
