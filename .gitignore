@@ -1,0 +1,16 @@
+# Secretos y configuración local — nunca subir esto
+.env
+.env.local
+
+# macOS
+.DS_Store
+
+# Editores
+.vscode/
+.idea/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
